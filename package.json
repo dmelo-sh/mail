@@ -3,9 +3,9 @@
   "module": "src/server.ts",
   "type": "module",
   "scripts": {
-    "dev": "bun --watch src/server.ts",
-    "build": "prisma migrate deploy && prisma generate && bun build src/server.ts --target bun --outdir ./dist",
-    "start": "NODE_ENV=production bun ./dist/server.js",
+    "dev": "node init && bun --watch src/server.ts",
+    "build": "node init && prisma migrate deploy && prisma generate && bun build src/server.ts --target bun --outdir ./dist",
+    "start": "node init && NODE_ENV=production bun ./dist/server.js",
     "test": "bun test"
   },
   "devDependencies": {
@@ -17,9 +17,12 @@
     "typescript": "^5.0.0"
   },
   "dependencies": {
+    "@elysiajs/cors": "^1.1.1",
     "@elysiajs/swagger": "^1.1.6",
     "@prisma/client": "6.0.1",
+    "dotenv": "^8.2.0",
     "elysia": "^1.1.26",
+    "node-fetch": "^3.3.2",
     "zod": "^3.23.8"
   }
 }
